@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>标签收纳</title>
+    <link rel="stylesheet" href="manager.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">360 浏览器兼容 · 中文易用 · 数据留在本机</p>
+          <h1>标签收纳</h1>
+          <p class="subtitle">一键收纳暂时不用的网页，支持导入 HTML 网页备份。</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="language-picker">
+            <span class="sr-only">界面语言</span>
+            <select id="language-select">
+              <option value="zh-CN">简体中文</option>
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
+          <span class="badge">支持 360 · 本地保存</span>
+        </div>
+      </header>
+
+      <section class="collect-panel">
+        <div>
+          <h2>收纳当前窗口</h2>
+          <p>先选择要收纳的网页，确认后再关闭对应标签；固定标签和隐身窗口不会被处理。</p>
+        </div>
+        <button id="collect-button" class="button button-primary">收纳标签</button>
+      </section>
+
+      <section id="collect-preview" class="collect-preview session-card" aria-labelledby="preview-heading" hidden>
+        <div class="preview-header">
+          <div>
+            <h2 id="preview-heading">选择要收纳的网页</h2>
+            <p id="preview-count" class="session-meta" aria-live="polite"></p>
+          </div>
+          <div class="preview-selection-actions">
+            <button id="select-all-button" class="text-button" type="button">全选</button>
+            <button id="select-none-button" class="text-button" type="button">全不选</button>
+          </div>
+        </div>
+        <ul id="preview-list" class="preview-list"></ul>
+        <div class="preview-actions">
+          <button id="cancel-collect-button" class="button button-secondary" type="button">取消</button>
+          <button id="confirm-collect-button" class="button button-primary" type="button">收纳所选网页</button>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="会话工具">
+        <label class="search">
+          <span class="sr-only">搜索已保存网页</span>
+          <input id="search-input" type="search" placeholder="搜索标题、网址或分组">
+        </label>
+        <div class="toolbar-actions">
+          <button id="export-button" class="button button-secondary">导出备份</button>
+          <button id="import-button" class="button button-secondary">导入备份</button>
+          <input id="import-file" type="file" accept=".json,.txt,.html,text/plain,application/json,text/html" hidden>
+        </div>
+      </section>
+
+      <section id="sessions" class="sessions" aria-live="polite"></section>
+      <p id="empty-state" class="empty-state" hidden>还没有收纳的标签。打开一些网页后，点击“收纳标签”即可开始。</p>
+
+      <footer>
+        <span>数据仅保存在此浏览器配置文件中。</span>
+        <a href="privacy.html" target="_blank" rel="noopener">隐私说明</a>
+        <a href="eula.html" target="_blank" rel="noopener">开源与商业授权</a>
+        <button id="clear-data-button" class="text-button" type="button">清除本地数据</button>
+      </footer>
+      <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message"></span>
+        <button id="undo-button" class="toast-action" type="button" hidden>撤销收纳</button>
+      </div>
+    </main>
+    <script src="i18n.js"></script>
+    <script src="manager.js"></script>
+  </body>
+</html>
